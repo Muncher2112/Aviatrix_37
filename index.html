@@ -3,53 +3,153 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aviatrix</title>
+  <meta name="theme-color" content="#172d36">
+  <meta name="description" content="A dice-driven aviation expedition. Thirteen legs, three aircraft, and one horizon.">
+  <title>Aviatrix 37 · A flight to remember</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="game-panel">
-    <div class="panel-title">Game Info</div>
-    <div class="stat">Level<br><span id="levelTracker">1</span></div>
-    <div class="stat">Time<br><span id="timeTracker">0</span></div> 
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-plane" viewBox="0 0 64 64"><path d="M30 5Q32 1 34 5L37 25 58 38v5l-22-7-1 16 8 6v3l-11-3-11 3v-3l8-6-1-16-22 7v-5l21-13Z" fill="currentColor"/><path d="M32 12v39M19 36h26" stroke="var(--plane-line,#f5eedc)" stroke-width="1.5" fill="none"/></symbol>
+      <!-- Original stylized plan views, nose up. Each airframe has distinct geometry. -->
+      <symbol id="i-plane-dc2" viewBox="0 0 120 120">
+        <g transform="translate(0 12) scale(1 .8)" stroke="var(--aircraft-outline,#34434a)" stroke-width="1.1" stroke-linejoin="round">
+          <path d="M55 46 17 50 5 63Q3 67 8 68L55 66ZM65 46 103 50 115 63Q117 67 112 68L65 66Z" fill="var(--aircraft-metal,#d8ddd7)"/>
+          <path d="M56 92 34 101 33 107 57 105ZM64 92 86 101 87 107 63 105Z" fill="var(--aircraft-metal,#d8ddd7)"/>
+          <path d="M55 14Q60 5 65 14L67 47 65 79 62 109Q60 115 58 109L55 79 53 47Z" fill="var(--aircraft-metal,#d8ddd7)"/>
+          <path d="M29 39Q34 35 39 39L40 59Q34 65 28 59ZM81 39Q86 35 91 39L92 59Q86 65 80 59Z" fill="var(--aircraft-engine,#65716e)"/>
+          <path d="M55 19 59 17v9l-4 3ZM61 17l4 2v10l-4-3Z" fill="#264c5a" stroke-width=".6"/>
+          <path d="M60 85v25M12 63l19-2m13-2 10-1m54 5-19-2m-13-2-10-1" fill="none" stroke="#768780" stroke-width=".8"/>
+          <path d="M56 34v38m8-38v38" stroke="var(--aircraft-accent,#a44d3d)" stroke-width="1.8"/>
+          <path d="M22 37h24m28 0h24" stroke="#293e44" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M34 34v6m52-6v6" stroke="#293e44" stroke-width="1"/>
+        </g>
+      </symbol>
+      <symbol id="i-plane-boeing" viewBox="0 0 120 120">
+        <g transform="translate(0 14) scale(1 .77)" stroke="var(--aircraft-outline,#34434a)" stroke-width="1.1" stroke-linejoin="round">
+          <path d="M55 44 16 51 6 61Q3 65 8 66L55 62ZM65 44 104 51 114 61Q117 65 112 66L65 62Z" fill="var(--aircraft-metal,#c4d0cd)"/>
+          <path d="M56 89 39 96 34 103 57 101ZM64 89 81 96 86 103 63 101Z" fill="var(--aircraft-metal,#c4d0cd)"/>
+          <path d="M55 17Q60 9 65 17L67 40 65 75 62 105Q60 111 58 105L55 75 53 40Z" fill="var(--aircraft-metal,#c4d0cd)"/>
+          <path d="M32 40Q38 34 44 40L44 55Q38 62 32 55ZM76 40Q82 34 88 40L88 55Q82 62 76 55Z" fill="var(--aircraft-engine,#4d655d)"/>
+          <path d="m55 23 4-3v8l-4 3m10-8-4-3v8l4 3" fill="#234957" stroke-width=".6"/>
+          <path d="M56 35v36m8-36v36" stroke="var(--aircraft-accent,#486b57)" stroke-width="2"/>
+          <path d="M60 83v23M10 61l21-3m14-3 9-1m56 7-21-3m-14-3-9-1" fill="none" stroke="#70857d" stroke-width=".8"/>
+          <path d="M27 37h22m22 0h22" stroke="#293e44" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="m36 34 4 6m40-6 4 6" stroke="#293e44" stroke-width="1"/>
+        </g>
+      </symbol>
+      <symbol id="i-plane-buffalo" viewBox="0 0 120 120">
+        <g transform="translate(0 4) scale(1 .88)" stroke="var(--aircraft-outline,#34434a)" stroke-width="1.2" stroke-linejoin="round">
+          <path d="M51 46 21 43Q12 43 9 49L7 59Q7 65 14 66L53 64ZM69 46 99 43Q108 43 111 49L113 59Q113 65 106 66L67 64Z" fill="var(--aircraft-wing,#d3ad48)"/>
+          <path d="M55 85 38 91Q32 95 34 101L57 100ZM65 85 82 91Q88 95 86 101L63 100Z" fill="var(--aircraft-metal,#bfc9c6)"/>
+          <path d="M49 28Q60 21 71 28L70 47Q68 62 65 73L62 104Q60 109 58 104L55 73Q52 62 50 47Z" fill="var(--aircraft-metal,#bfc9c6)"/>
+          <path d="M49 27Q60 21 71 27V38Q60 43 49 38Z" fill="var(--aircraft-engine,#354c52)"/>
+          <path d="M56 44Q60 39 64 44L65 61Q60 69 55 61Z" fill="#355e6a"/>
+          <path d="M60 43v21m-5-12h10m-10 7h10" stroke="#d5dbcf" stroke-width="1"/>
+          <path d="M45 23h30M60 19v8" stroke="#293e44" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M60 81v24M13 60l37 1m57-1-37 1" fill="none" stroke="#7e815e" stroke-width=".8"/>
+          <circle cx="26" cy="54" r="6.5" fill="#263f60" stroke="none"/><circle cx="94" cy="54" r="6.5" fill="#263f60" stroke="none"/>
+          <path d="m26 49 1.2 3.5H31l-3 2.2 1.1 3.5-3.1-2.2-3.1 2.2 1.1-3.5-3-2.2h3.8ZM94 49l1.2 3.5H99l-3 2.2 1.1 3.5-3.1-2.2-3.1 2.2 1.1-3.5-3-2.2h3.8Z" fill="#faf7e9" stroke="none"/>
+        </g>
+      </symbol>
+      <symbol id="i-airport" viewBox="0 0 32 32"><rect x="9" y="2" width="14" height="28" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 5v4m0 4v5m0 5v4M5 25h4m14 0h4" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-wind" viewBox="0 0 32 32"><path d="M3 11h18c8 0 8-9 2-9-3 0-4 2-4 4M3 17h23c6 0 5 9 0 9-2 0-3-1-3-3M3 23h10" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+      <symbol id="i-fuel" viewBox="0 0 32 32"><path d="M6 29V4h15v25M3 29h21M9 8h9v8H9ZM21 12h3l3 5v9c0 3 4 3 4-1V11l-5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-tool" viewBox="0 0 32 32"><path d="m6 28 13-13a8 8 0 0 0 10-10l-6 6-4-4 6-6a8 8 0 0 0-10 10L2 24Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-rest" viewBox="0 0 32 32"><path d="M27 22A13 13 0 0 1 10 5a13 13 0 1 0 17 17Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 3v6m-3-3h6m3 5v4m-2-2h4" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 32 32"><circle cx="16" cy="17" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 9v9l5 3M12 2h8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-warning" viewBox="0 0 32 32"><path d="M16 3 30 28H2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 11v8m0 3v2" stroke="currentColor" stroke-width="2.5"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor"/><circle cx="32" cy="32" r="21" fill="none" stroke="currentColor" opacity=".4"/><path d="m32 8 6 24-6 24-6-24Z" fill="currentColor"/><path d="m8 32 24-6 24 6-24 6Z" fill="currentColor" opacity=".35"/></symbol>
+    </defs>
+  </svg>
+  <div class="app-shell">
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="Aviatrix 37 home"><svg class="brand-mark"><use href="#i-plane"/></svg><span>AVIATRIX<span class="brand-year">37</span><small>THE LONG WAY HOME</small></span></a>
+      <div class="masthead-center">AN EXPEDITION IN THIRTEEN LEGS</div>
+      <nav aria-label="Game controls"><button id="helpBtn" class="quiet-button">Flight manual</button><button id="newRunBtn" class="quiet-button">New flight</button></nav>
+    </header>
+
+    <section class="flight-heading" aria-label="Current route">
+      <div><p class="eyebrow" id="routeEyebrow">YOUR EXPEDITION</p><h1 id="legTitle">The first horizon</h1><p id="routeNote">Choose your aircraft and make the horizon yours.</p></div>
+      <div class="route-stamp"><svg><use href="#i-compass"/></svg><span id="modeBadge">STANDARD FLIGHT</span><span id="seedBadge">SEED · FIRST-FLIGHT</span></div>
+    </section>
+
+    <section class="instruments" aria-label="Flight instruments">
+      <div class="instrument"><span class="eyebrow">EXPEDITION</span><strong id="levelTracker">Leg 1 <small>/ 13</small></strong><div id="legProgress" class="leg-progress" aria-label="Leg progress"></div></div>
+      <div class="instrument"><span class="eyebrow">FUEL DICE</span><strong id="diceLeft">5 <small>/ 5</small></strong><div id="fuelSlots" class="fuel-slots"></div></div>
+      <div class="instrument"><span class="eyebrow">MOVEMENT</span><strong id="movesLeft">0 <small>hexes</small></strong><span class="instrument-note" id="movementNote">Roll to take off</span></div>
+      <div class="instrument"><span class="eyebrow">AIRFRAME</span><strong id="planeDamage">0 <small>damage</small></strong><span id="damageNote" class="instrument-note">All systems ready</span></div>
+      <div class="instrument"><span class="eyebrow">TIME ELAPSED</span><strong id="timeTracker">0 <small>/ 360</small></strong><span id="timeNote" class="instrument-note">Ahead-of-clock target</span></div>
+      <div class="instrument"><span class="eyebrow">PILOT FATIGUE</span><strong id="fatigueLabel">Rested</strong><div class="fatigue-track"><span id="fatigueFill"></span></div><span id="fatigueNote" class="instrument-note">Check in 12 flight rolls</span></div>
+    </section>
+
+    <main class="flight-layout" id="flightMain">
+      <section class="map-panel" aria-labelledby="mapHeading">
+        <div class="panel-top"><div><span class="eyebrow">NAVIGATION CHART</span><h2 id="mapHeading">Coastal crossing</h2></div><span class="condition-badge" id="conditionBadge">At airport</span></div>
+        <div class="board-stage" id="boardStage">
+        <div class="map-scroll" id="mapScroll" tabindex="0" aria-label="Flight map. Scroll horizontally on small screens.">
+          <div class="map-canvas">
+            <div class="chart-coordinates" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span></div>
+            <div class="altitude-label" aria-hidden="true">CRUISING ALTITUDE</div>
+            <div class="hex-grid" id="hexGrid" role="group" aria-label="Hex flight map">
+              <div id="hexRows"></div>
+              <svg id="routeTrace" class="route-trace" aria-hidden="true"><polyline id="traceLine" fill="none"/></svg>
+              <div class="player" id="player" role="img" aria-label="Your aircraft"><svg aria-hidden="true"><use id="playerAircraft" href="#i-plane-dc2"/></svg></div>
+              <div id="mapEffect" class="map-effect" aria-hidden="true"></div>
+              <div class="low-flight-boundary" aria-hidden="true"><span>LOW FLIGHT</span></div>
+            </div>
+            <div class="chart-footer"><span>AIRPORTS & TERRAIN</span><span>CONTINUE EAST · NEXT LEG</span></div>
+          </div>
+        </div>
+        <section id="flightNotices" class="flight-notices" aria-label="Flight notifications" aria-live="polite" aria-atomic="false"></section>
+        </div>
+        <div class="map-legend" aria-label="Map legend"><span><i class="legend-legal"></i>Legal move</span><span><svg><use href="#i-airport"/></svg>Airport · ends movement</span><span><svg><use href="#i-wind"/></svg>Wind · +1 fuel, ends movement</span><span><i class="legend-path"></i>Your trail</span></div>
+        <div id="tileInfo" class="tile-info">Inspect a hex for terrain and service details.</div>
+      </section>
+
+      <aside class="cockpit" aria-label="Flight actions">
+        <section class="action-panel">
+          <div class="panel-top"><span class="eyebrow">THE COCKPIT</span><span id="planeName">Douglas DC-2</span></div>
+          <p id="nextAction" class="next-action" aria-live="polite">Choose your aircraft to begin.</p>
+          <div class="dice-well"><div id="diceFace" class="die-face" aria-hidden="true"></div><div><span class="eyebrow" id="diceLabel">READY FOR TAKEOFF</span><strong id="diceResult">Clear skies ahead</strong></div></div>
+          <button id="rollBtn" class="primary-button">Roll for takeoff</button>
+          <button id="endMoveBtn" class="secondary-button" hidden>End movement</button>
+          <p class="action-hint" id="rollHint">One fuel die + one time unit per flight roll.</p>
+          <label class="roll-setting"><input id="fastRoll" type="checkbox"><span>Fast roll<small>Keep dice in the cockpit</small></span></label>
+          <div id="statusMessage" class="status-message" role="status"></div>
+        </section>
+        <section class="service-panel" id="servicePanel">
+          <span class="eyebrow">AIRPORT SERVICES</span><h3 id="airportName">BWI airfield</h3><p id="serviceIntro">Land at an airport to service your aircraft.</p>
+          <button id="repairBtn" class="service-button"><svg><use href="#i-tool"/></svg><span>Repair airframe<small id="repairCost">Removes one damage</small></span></button>
+          <button id="refuelBtn" class="service-button"><svg><use href="#i-fuel"/></svg><span>Refuel tank<small id="refuelCost">Fill to aircraft capacity</small></span></button>
+          <button id="restBtn" class="service-button"><svg><use href="#i-rest"/></svg><span>Rest the pilot<small id="restCost">Clear fatigue · 2+ time</small></span></button>
+        </section>
+        <details class="aircraft-reference"><summary>Aircraft roll reference</summary><div id="flightReference"></div><p>Numbers grant movement. Check = risk choice. Stop = damage check, no movement.</p></details>
+      </aside>
+      <section class="log-panel" aria-labelledby="logHeading"><div class="panel-top"><div><span class="eyebrow">PILOT'S JOURNAL</span><h2 id="logHeading">Flight log</h2></div><span id="bestTime" class="best-time">Your next adventure starts here</span></div><ol id="flightLog" class="flight-log" aria-live="off"></ol></section>
+    </main>
+    <footer class="page-footer"><span>A LITTLE COURAGE. A LITTLE LUCK. A LONG WAY TO GO.</span><span>Inspired by <a href="https://plaay.com/shop/plaay-now/aviatrix-37" target="_blank" rel="noopener noreferrer">Aviatrix</a> · Unofficial adaptation</span></footer>
   </div>
 
-  <div class="plane-panel">
-    <div class="panel-title"></div>
-    <div class="stat">Plane<br><span id="planeName">NONE</span></div>
-    <div class="stat">Flight Dice<br><span id="diceLeft">5</span></div>
-    <div class="stat">Moves Left<br><span id="movesLeft">0</span></div>
-    <div class="stat">Damage<br><span id="planeDamage">0</span></div>
-    <button id="repairBtn" style="display:none;">🛠️ Repair Plane 🛠️</button>
-    <button id="refuelBtn" style="display:none;">⛽ Refuel ⛽</button>
-    <button id="playAgainBtn" style="display:none;">Play Again</button>
-  </div>
+  <dialog id="setupDialog" class="setup-dialog" aria-labelledby="setupTitle">
+    <form id="setupForm">
+      <div class="setup-heading"><div><p class="eyebrow">AVIATRIX 37 · FLIGHT DISPATCH</p><h2 id="setupTitle">Thirteen legs.<br><em>One horizon.</em></h2><p>Choose your wings. Read the wind. Find your way home.</p></div><svg class="setup-compass" aria-hidden="true"><use href="#i-compass"/></svg></div>
+      <fieldset class="aircraft-picker"><legend>01 / CHOOSE YOUR AIRCRAFT</legend><div id="planeOptions" class="plane-options"></div></fieldset>
+      <div class="setup-bottom"><fieldset class="mode-picker"><legend>02 / SET THE PACE</legend><label class="mode-option"><input type="radio" name="mode" value="standard" checked><span><strong>Standard</strong><small>Full rules, fatigue, and a race against the clock.</small></span></label><label class="mode-option"><input type="radio" name="mode" value="practice"><span><strong>Practice</strong><small>More airports, cheaper repairs, no fatigue; 1 damage protection per check.</small></span></label><label class="tutorial-toggle"><input id="setupFastRoll" type="checkbox"> Fast roll · keep dice in the cockpit</label></fieldset><div class="seed-picker"><label class="eyebrow" for="seedInput">03 / YOUR FLIGHT SEED</label><div class="seed-control"><input id="seedInput" name="seed" maxlength="48" value="FIRST-FLIGHT" autocomplete="off" spellcheck="false"><button id="randomSeedBtn" type="button" class="secondary-button">Shuffle</button></div><p>Same seed, mode, aircraft, and choices reproduce a flight. Maps stay the same across aircraft.</p><label class="tutorial-toggle"><input type="checkbox" id="tutorialCheck" checked> Show the first-flight briefing</label></div></div>
+      <div class="setup-actions"><button id="cancelSetupBtn" type="button" class="quiet-button" hidden>Return to flight</button><p id="setupBest">Every great journey begins with a takeoff.</p><button type="submit" class="primary-button">Begin expedition</button></div>
+    </form>
+  </dialog>
 
-  <div class="roll-panel">
-    <button id="rollBtn">Roll Die</button>
-  </div>
+  <dialog id="choiceModal" class="choice-dialog" aria-labelledby="choiceTitle"><span class="eyebrow">A DECISION AT ALTITUDE</span><h2 id="choiceTitle">How far will you push it?</h2><p id="choiceText"></p><div class="choice-options"><button id="riskBtn" class="risk-choice"></button><button id="safeBtn" class="safe-choice">Move 2 safely<small>No additional flight damage check</small></button></div><p class="fine-print">The fuel and time for this roll are already spent. Fatigue and turbulence are separate checks.</p></dialog>
 
-  <div id="statusMessage"></div>
-  <div class="hex-grid" id="hexGrid">
-    <div class="player" id="player">✈️</div>
-  </div>
+  <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle"><div class="panel-top"><span class="eyebrow" id="helpEyebrow">THE FLIGHT MANUAL</span><button id="closeHelpBtn" class="quiet-button">Close manual</button></div><h2 id="helpTitle">A little preparation goes a long way.</h2><div id="helpContent"></div><div class="help-actions"><button id="tutorialBackBtn" class="secondary-button" hidden>Back</button><span id="tutorialStep"></span><button id="tutorialNextBtn" class="primary-button" hidden>Next</button></div></dialog>
 
-  <div id="diceAnimation">🎲</div>
-  <div id="choiceModal">
-    <div>
-      <p id="choiceText"></p>
-      <button id="riskBtn">Risk It</button>
-      <button id="safeBtn">Play Safe</button>
-    </div>
-  </div>
-  <div id="planeSelection" class="modal">
-    <h2>Select Your Plane</h2>
-    <div id="planeOptions"></div>
-  </div>
-  <div id="fuelGainAnimation" style="display:none;">+1 Fuel!</div>
-  <div id="damageAnimation" style="display:none;">+1 Damage!</div>
-  <div id="movementAnimation" style="display:none;">+1 Damage!</div>
+  <dialog id="summaryDialog" class="summary-dialog" aria-labelledby="summaryTitle"><p class="eyebrow" id="summaryEyebrow">EXPEDITION REPORT</p><h2 id="summaryTitle">A flight to remember.</h2><p id="summaryReason"></p><div id="summaryStats" class="summary-stats"></div><p id="summaryRecord"></p><p id="summarySeed" class="fine-print"></p><div class="summary-actions"><button id="replayBtn" class="primary-button">Replay this seed</button><button id="playAgainBtn" class="secondary-button">Plan a new flight</button><button id="closeSummaryBtn" class="quiet-button">View flight log</button></div></dialog>
 
+  <div id="boardDiceLayer" class="board-dice-layer" aria-hidden="true" hidden><div id="boardDie" class="board-die"><div class="board-die-shadow"></div><div id="boardDieFace" class="board-die-face"></div><span id="boardDiceLabel" class="board-dice-label"></span></div></div>
   <script src="planes.js"></script>
+  <script src="engine.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
