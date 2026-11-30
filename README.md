@@ -2,6 +2,8 @@
 
 An unofficial browser adaptation inspired by the Aviatrix board game. Choose one of three aircraft, cross thirteen hex-map legs, and balance fuel, damage, fatigue, and time.
 
+The original version was vibe coded using GPT4.0 as a test of its capabilities.
+
 [Play the original board game](https://plaay.com/shop/plaay-now/aviatrix-37).
 
 ## Play
@@ -72,3 +74,23 @@ node --test tests/engine.test.js
 ```
 
 No npm dependencies are required. Browser checks should cover selection, both risk choices, services, repeated clicks, level transitions, replay, narrow layouts, and keyboard focus. Full-expedition tests use fixed safe rolls to isolate progression correctness; they do not establish balance or win rates.
+## License
+
+This project is licensed under the **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)** license.
+
+**You are free to:**
+
+- **Use** the code for personal and educational projects.
+- **Modify** the code to suit your needs.
+- **Distribute** the code, provided you follow the attribution requirement.
+
+**You are not allowed to:**
+
+- Use the code for **commercial purposes**, including selling, monetizing, or incorporating it into a paid product or service.
+
+**Attribution requirement:**
+Any use or derivative of this project must give clear credit to **PLAAY Games** and link back to their [website](https://plaay.com/) and [product page](https://plaay.com/shop/p/aviatrix-37).
+
+Clear credit should also be given to **Muncher2112**, and include a link to [this repository](https://github.com/Muncher2112/Aviatrix_37/).
+
+For the full legal text, visit [Creative Commons BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
